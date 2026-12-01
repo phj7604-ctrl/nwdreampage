@@ -53,7 +53,7 @@ export function MobileMenu({
           ))}
           <Link
             href={apply.href}
-            className="mt-4 block rounded-full bg-brand py-3 text-center font-semibold text-white dark:text-background"
+            className="block border-t border-border pt-4 font-semibold text-foreground hover:text-brand"
           >
             {apply.label}
           </Link>

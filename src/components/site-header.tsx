@@ -51,7 +51,7 @@ export async function SiteHeader() {
           ))}
           <Link
             href={apply.href}
-            className="ml-2 rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-strong dark:text-background"
+            className="rounded-md px-4 py-2 font-medium text-foreground hover:text-brand"
           >
             {apply.label}
           </Link>
