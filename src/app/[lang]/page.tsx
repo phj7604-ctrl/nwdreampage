@@ -65,14 +65,6 @@ export default async function HomePage() {
             <br />
             {dict.home.intro2}
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={p("/apply")} className="rounded-full bg-white px-6 py-3 font-semibold text-brand hover:bg-brand-soft">
-              {dict.nav.apply}
-            </Link>
-            <Link href={p("/programs")} className="rounded-full border border-white/70 px-6 py-3 font-semibold text-white hover:bg-white/10">
-              {dict.nav.programs}
-            </Link>
-          </div>
         </div>
       </section>
       {/* 공지사항 / 활동 갤러리 — Firestore 최신 글 */}
