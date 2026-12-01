@@ -158,7 +158,13 @@ export function ApplyForm({
                 {label(f)}
                 {f.consentText && (
                   <div className="max-h-40 overflow-y-auto border border-border bg-foreground/[0.03] p-4 text-xs leading-relaxed whitespace-pre-line text-muted">
-                    {f.consentText}
+                    {/* 기존 사이트처럼 "제N조 (...)" 줄은 굵게 */}
+                    {f.consentText.split("\n").map((line, i) => (
+                      <span key={i} className={/^제\s*\d+\s*조/.test(line) ? "font-bold text-foreground/80" : undefined}>
+                        {line}
+                        {"\n"}
+                      </span>
+                    ))}
                   </div>
                 )}
                 <label className="mt-3 flex items-center gap-2 text-sm">

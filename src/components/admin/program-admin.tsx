@@ -19,6 +19,7 @@ import type { Locale } from "@/i18n/config";
 import { emptyLocalized, refreshSite, toLocalized, uploadImage, type Localized } from "@/lib/admin/client";
 import type { FormFieldType } from "@/lib/content";
 import { getFirebase } from "@/lib/firebase/client";
+import { DEFAULT_CONSENT_TEXT } from "@/lib/default-consent";
 import { ApplicationsView } from "./applications-view";
 import { RichEditor } from "./rich-editor";
 import { Button, Card, ConfirmButton, Field, LocaleTabs, Notice, inputCls } from "./ui";
@@ -75,9 +76,7 @@ const defaultForm = (): AdminField[] => [
     label: L("개인정보 수집 및 이용 동의"),
     type: "consent",
     required: true,
-    consentText: L(
-      "수집 항목: 이름, 연락처, 주소 등 신청서 기재 내용\n이용 목적: 프로그램 신청 접수 및 선정 결과 안내\n보유 기간: 프로그램 종료 후 1년",
-    ),
+    consentText: L(DEFAULT_CONSENT_TEXT),
   },
   { key: newKey(), label: L("이름"), type: "text", required: true },
   { key: newKey(), label: L("전화번호"), type: "phone", required: true },
@@ -547,7 +546,7 @@ function FieldEditor({
               ...f,
               type,
               options: type === "choice" ? (f.options?.length ? f.options : [emptyLocalized()]) : undefined,
-              consentText: type === "consent" ? (f.consentText ?? emptyLocalized()) : undefined,
+              consentText: type === "consent" ? (f.consentText ?? L(DEFAULT_CONSENT_TEXT)) : undefined,
             });
           }}
         >
