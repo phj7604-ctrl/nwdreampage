@@ -52,7 +52,7 @@ function SectionBlock({ section, locale, pageTitle }: { section: PageSection; lo
       )}
 
       {tables.map((t, i) => (
-        <div key={i} className="rich-content info-table" dangerouslySetInnerHTML={{ __html: t }} />
+        <div key={i} className="rich-content info-table" dangerouslySetInnerHTML={{ __html: markLabelCells(t) }} />
       ))}
 
       {images.length > 0 && (
@@ -70,6 +70,16 @@ function SectionBlock({ section, locale, pageTitle }: { section: PageSection; lo
       )}
     </section>
   );
+}
+
+/** 굵은 글자만 들어 있는 칸(예: 지원대상, 국비지원)을 항목 이름 칸으로 표시 — 4칸짜리 표의 오른쪽 항목에도 색을 넣기 위해 */
+function markLabelCells(html: string): string {
+  return html.replace(/<td([^>]*)>([\s\S]*?)<\/td>/gi, (cell, attrs: string, inner: string) => {
+    const bare = inner.replace(/<br\s*\/?>|&nbsp;|<\/?p[^>]*>|\s/gi, "");
+    if (!/^<(strong|b)\b[^>]*>[^<]+<\/\1>$/i.test(bare)) return cell;
+    const withClass = /class="/i.test(attrs) ? attrs.replace(/class="/i, 'class="label ') : ` class="label"${attrs}`;
+    return `<td${withClass}>${inner}</td>`;
+  });
 }
 
 function Lines({ lines, lead = false }: { lines: string[]; lead?: boolean }) {

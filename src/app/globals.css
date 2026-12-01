@@ -89,6 +89,7 @@ html.dark {
   vertical-align: top;
 }
 .info-table tr > td:first-child,
+.info-table td.label,
 .info-table th {
   background: var(--brand-soft) !important;
   color: var(--brand) !important;
