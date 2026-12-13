@@ -370,7 +370,7 @@ function ProgramEditor({ id, close, openApps }: { id: string; close: () => void;
         <div className="flex flex-wrap items-end gap-4 rounded-xl bg-brand-soft p-4">
           <label className="flex items-center gap-2 text-sm font-medium">
             <input type="checkbox" checked={draft.archived} onChange={(e) => set("archived", e.target.checked)} />
-            지난 프로그램으로 이동 (신청 목록에서 빠지고 &apos;지난 프로그램&apos;에 표시)
+            지난 프로그램으로 이동 (지난 프로그램으로 이동 (신청 목록에서 빠지고 &apos;지난 프로그램&apos;에 표시)apos;지난 프로그램지난 프로그램으로 이동 (신청 목록에서 빠지고 &apos;지난 프로그램&apos;에 표시)apos;에 표시. 모집 중인 프로그램이 하나도 없으면, 가장 최근 묶음이 신청하기·안내 화면에 지난 프로그램으로 이동 (신청 목록에서 빠지고 &apos;지난 프로그램&apos;에 표시)apos;마감지난 프로그램으로 이동 (신청 목록에서 빠지고 &apos;지난 프로그램&apos;에 표시)apos;으로 보여요)
           </label>
           {draft.archived && (
             <Field label="묶음 이름" hint="같은 이름끼리 묶여 보여요. 예) 2026 - 2">

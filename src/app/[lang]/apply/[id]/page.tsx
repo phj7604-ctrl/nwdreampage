@@ -4,12 +4,12 @@ import { Suspense } from "react";
 import { PageShell, TranslationNotice } from "@/components/page-shell";
 import { PageSkeleton } from "@/components/page-skeleton";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
-import { getProgram, getPrograms, getSettings, isTranslated, tr } from "@/lib/content";
+import { getApplyPrograms, getProgram, getSettings, isTranslated, tr } from "@/lib/content";
 import { centerInfo } from "@/lib/site";
 import { ApplyForm, type PublicField } from "./apply-form";
 
 export async function generateStaticParams() {
-  const programs = await getPrograms();
+  const programs = await getApplyPrograms();
   return programs.length ? programs.map((p) => ({ id: p.id })) : [{ id: "_" }];
 }
 
@@ -34,7 +34,7 @@ async function ApplyDetail({ params }: { params: Promise<{ id: string }> }) {
     getDictionary(),
     getLocale(),
     getProgram(id),
-    getPrograms(),
+    getApplyPrograms(),
     getSettings(),
   ]);
   if (!program) notFound();
@@ -50,7 +50,7 @@ async function ApplyDetail({ params }: { params: Promise<{ id: string }> }) {
     options: (f.options ?? []).map((o) => ({ value: tr(o, "ko"), label: tr(o, locale) })),
   }));
 
-  // 배너 탭: 신청 가능한 프로그램들 (기존 사이트와 같음). 지난 프로그램을 직접 연 경우에도 현재 탭은 보이게
+  // 배너 탭: 신청하기 메뉴의 프로그램들 (모집 중, 없으면 최근 마감 묶음 — 기존 사이트와 같음). 지난 프로그램을 직접 연 경우에도 현재 탭은 보이게
   const tabList = programs.some((p) => p.id === program.id) ? programs : [...programs, program];
   const tabs = tabList.map((p) => ({ href: `/${locale}/apply/${p.id}`, label: tr(p.title, locale), active: p.id === program.id }));
 

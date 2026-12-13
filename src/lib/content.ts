@@ -360,3 +360,15 @@ export function pickSections(sections: PageSection[]): PageSection[] {
     .filter((s) => s.variant === "pc" || !pcText.includes(norm(s.text.ko ?? "")))
     .sort((a, b) => a.order - b.order);
 }
+
+/**
+ * '체험·교육 신청하기' 메뉴에 보여 줄 프로그램 (기존 사이트와 같은 방식)
+ * - 진행 중(지난 프로그램이 아닌) 프로그램이 있으면 그것들
+ * - 없으면 가장 최근 지난 프로그램 묶음을 '마감' 상태로 보여 줌
+ */
+export async function getApplyPrograms(): Promise<Program[]> {
+  const current = await getPrograms();
+  if (current.length) return current;
+  const [latest] = await getPastProgramGroups();
+  return latest?.programs ?? [];
+}
