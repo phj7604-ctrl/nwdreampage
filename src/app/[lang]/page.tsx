@@ -30,7 +30,7 @@ export default async function HomePage() {
   ]);
   const info = {
     phone: settings?.phone || centerInfo.phone,
-    hours: tr(settings?.hours, locale) || dict.footer.hoursValue,
+    hours: tr(settings?.hours, locale), // 비워 두면 운영시간 줄을 숨김 (관리자 > 사이트 정보)
     kakaoMap: settings?.kakaoMap || centerInfo.kakaoMap,
     naverMap: settings?.naverMap || centerInfo.naverMap,
     address: tr(settings?.address, locale),
@@ -153,8 +153,12 @@ export default async function HomePage() {
           <h2 className="mt-1 text-3xl font-bold">{dict.home.title}</h2>
           <p className="mt-4 leading-relaxed text-muted">{dict.home.contactBody}</p>
           <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-            <dt className="text-muted">{dict.footer.hours}</dt>
-            <dd>{info.hours}</dd>
+            {info.hours && (
+              <>
+                <dt className="text-muted">{dict.footer.hours}</dt>
+                <dd>{info.hours}</dd>
+              </>
+            )}
             {info.address && (
               <>
                 <dt className="text-muted">{dict.content.address}</dt>

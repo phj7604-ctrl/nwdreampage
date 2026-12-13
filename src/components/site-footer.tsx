@@ -9,7 +9,7 @@ export async function SiteFooter() {
   const info = {
     phone: settings?.phone || centerInfo.phone,
     email: settings?.email || centerInfo.email,
-    hours: tr(settings?.hours, locale) || dict.footer.hoursValue,
+    hours: tr(settings?.hours, locale), // 비워 두면 운영시간 줄을 숨김 (관리자 > 사이트 정보)
     address: tr(settings?.address, locale),
   };
 
@@ -36,8 +36,12 @@ export async function SiteFooter() {
         <div>
           <p className="mb-3 font-semibold">{dict.footer.contact}</p>
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-            <dt className="text-muted">{dict.footer.hours}</dt>
-            <dd>{info.hours}</dd>
+            {info.hours && (
+              <>
+                <dt className="text-muted">{dict.footer.hours}</dt>
+                <dd>{info.hours}</dd>
+              </>
+            )}
             <dt className="text-muted">{dict.footer.phone}</dt>
             <dd>
               <a href={`tel:${info.phone}`} className="hover:text-brand">
