@@ -102,7 +102,7 @@ function LocationView({
         <div className="flex flex-col overflow-hidden rounded-xl border border-border">
           <MapEmbed locale={locale} title={dict.nav.centerLocation} className="h-80 w-full flex-1 md:h-auto md:min-h-[22rem]" />
           {settings && (
-            <div className="flex divide-x divide-white/25 bg-brand">
+            <div className="flex divide-x divide-white/25 bg-[#303883]">
               <a href={settings.kakaoMap} target="_blank" rel="noopener noreferrer" className={mapBtn}>
                 {dict.home.kakaoMap}
               </a>

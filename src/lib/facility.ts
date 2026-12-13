@@ -1,4 +1,5 @@
 import { isDecorImage, type PageSection } from "@/lib/content";
+import { FACILITY_PHOTOS } from "@/lib/facility-data";
 
 // 기존 사이트는 시설 4곳을 한 페이지(facility)에 모아 두었으므로,
 // 섹션 첫 줄의 시설 이름으로 나눠 각 시설 페이지에 보여 준다.
@@ -12,11 +13,6 @@ export type FacilitySlug = keyof typeof FACILITIES;
 export const facilitySlugs = Object.keys(FACILITIES) as FacilitySlug[];
 export const isFacilitySlug = (s: string): s is FacilitySlug => s in FACILITIES;
 
-// 시설별 상세 안내 페이지 (기존 /Fitness1, /studyroom1)
-export const FACILITY_GUIDES: Partial<Record<FacilitySlug, string>> = {
-  fitness: "facility-fitness-guide",
-  studyroom: "facility-studyroom-guide",
-};
 
 export function sectionsFor(slug: FacilitySlug, sections: PageSection[]) {
   let current: FacilitySlug | null = null;
@@ -32,6 +28,7 @@ export function sectionsFor(slug: FacilitySlug, sections: PageSection[]) {
 
 /** 시설 대표 사진 (메인 화면 카드용) */
 export function facilityCover(slug: FacilitySlug, sections: PageSection[]) {
+  if (FACILITY_PHOTOS[slug]?.length) return FACILITY_PHOTOS[slug][0];
   return sectionsFor(slug, sections)
     .flatMap((s) => s.images.map((i) => i.src))
     .find((src) => !isDecorImage(src));

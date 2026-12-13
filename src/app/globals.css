@@ -97,6 +97,14 @@ html.dark {
   white-space: nowrap;
   width: 1%;
 }
+/* 시설 안내 표: 항목 이름 칸을 class="label" 로만 표시 (맨 앞 칸이 값인 줄이 있음 — 정기권 6개월 등) */
+.info-table.explicit-labels tr > td:first-child:not(.label) {
+  background: transparent !important;
+  color: inherit !important;
+  font-weight: inherit;
+  white-space: normal;
+  width: auto;
+}
 /* 오시는 길 표(항목·내용·항목·내용 4칸): 휴대폰에서는 '항목 | 내용' 두 칸씩 아래로 쌓음 */
 @media (max-width: 639px) {
   .info-table.stack-mobile table,
