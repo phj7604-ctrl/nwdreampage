@@ -174,7 +174,7 @@ export default async function HomePage() {
             </a>
           </div>
         </div>
-        {info.addressKo && <MapEmbed address={info.addressKo} locale={locale} title={dict.home.location} />}
+        {info.addressKo && <MapEmbed locale={locale} title={dict.home.location} />}
       </section>    </>
   );
 }

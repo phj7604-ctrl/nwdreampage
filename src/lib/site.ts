@@ -2,6 +2,9 @@ import type { Dictionary } from "@/i18n/get-dictionary";
 
 type NavKey = keyof Dictionary["nav"];
 
+/** 남원드림센터 위치 (기존 사이트 지도의 표시 위치 그대로) — 주소 검색은 엉뚱한 곳을 가리켜 좌표를 쓴다 */
+export const CENTER_LATLNG = { lat: 33.2773207, lng: 126.7162999 };
+
 export type MenuItem = { key: NavKey; href: string };
 export type MenuGroup = MenuItem & { children: MenuItem[] };
 

@@ -4,9 +4,19 @@ import { Suspense } from "react";
 import { MapEmbed } from "@/components/map-embed";
 import { PageSkeleton } from "@/components/page-skeleton";
 import { PageShell, TranslationNotice } from "@/components/page-shell";
-import { SectionBlocks } from "@/components/section-blocks";
-import { getDictionary, getLocale } from "@/i18n/get-dictionary";
-import { getPage, getSettings, isTranslated, tr } from "@/lib/content";
+import { PhotoSlider } from "@/components/photo-slider";
+import { markLabelCells, SectionBlocks } from "@/components/section-blocks";
+import type { Locale } from "@/i18n/config";
+import { getDictionary, getLocale, type Dictionary } from "@/i18n/get-dictionary";
+import {
+  getPage,
+  getSettings,
+  isTranslated,
+  pickSections,
+  sectionParts,
+  type PageSection,
+  type SiteSettings,
+} from "@/lib/content";
 
 // URL slug → Firestore pages 문서 / 메뉴 키
 const PAGES = {
@@ -47,35 +57,65 @@ async function CenterContent({ params }: { params: Promise<{ slug: string }> }) 
     <PageShell current={key}>
       <TranslationNotice show={!page.sections.every((s) => isTranslated(s.text, locale))} text={dict.content.notTranslated} />
 
-      {slug === "location" && settings && (
-        <div className="mb-10 grid gap-4 rounded-2xl border border-border bg-surface p-6 sm:grid-cols-[1fr_auto] sm:items-center">
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
-            <dt className="text-muted">{dict.content.address}</dt>
-            <dd className="font-medium">{tr(settings.address, locale)}</dd>
-            <dt className="text-muted">{dict.footer.phone}</dt>
-            <dd>
-              <a href={`tel:${settings.phone}`} className="hover:text-brand">
-                {settings.phone}
-              </a>
-            </dd>
-          </dl>
-          <div className="flex flex-wrap gap-2">
-            <a href={settings.kakaoMap} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#FEE500] px-5 py-2.5 font-medium text-black">
-              {dict.home.kakaoMap}
-            </a>
-            <a href={settings.naverMap} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#03C75A] px-5 py-2.5 font-medium text-white">
-              {dict.home.naverMap}
-            </a>
-          </div>
-        </div>
+      {slug === "location" ? (
+        <LocationView sections={page.sections} locale={locale} dict={dict} settings={settings} />
+      ) : (
+        <SectionBlocks sections={page.sections} locale={locale} pageTitle={dict.nav[key]} />
       )}
-      {slug === "location" && settings && tr(settings.address, "ko") && (
-        <div className="mb-10">
-          <MapEmbed address={tr(settings.address, "ko")} locale={locale} title={dict.nav.centerLocation} />
-        </div>
-      )}
-
-      <SectionBlocks sections={page.sections} locale={locale} pageTitle={dict.nav[key]} />
     </PageShell>
+  );
+}
+
+/** 기존 namwondream.com/center3 배치: 안내 문구 → [건물 사진 슬라이드 | 지도 + 카카오맵·네이버지도] → 주소·연락처·교통 표 */
+function LocationView({
+  sections,
+  locale,
+  dict,
+  settings,
+}: {
+  sections: PageSection[];
+  locale: Locale;
+  dict: Dictionary;
+  settings: SiteSettings | null;
+}) {
+  const parts = pickSections(sections).map((s) => sectionParts(s, locale));
+  const images = [...new Set(parts.flatMap((p) => p.images))];
+  const tables = parts.flatMap((p) => p.tables);
+  // 안내 문구만 남김: "| 오시는 길" 제목(페이지 제목과 중복)과 지도 버튼 글자는 뺀다
+  const skip = /^(\|.*|카카오맵|네이버\s*지도)$/;
+  const intro = parts
+    .flatMap((p) => p.text.split("\n"))
+    .map((l) => l.trim())
+    .filter((l) => l && !skip.test(l));
+  const mapBtn = "flex flex-1 items-center justify-center gap-2 py-3 text-sm font-medium text-white transition hover:bg-white/10";
+
+  return (
+    <div className="space-y-8">
+      {intro.length > 0 && <div className="space-y-1 text-muted">{intro.map((l, i) => <p key={i}>{l}</p>)}</div>}
+      <div className="grid gap-4 md:grid-cols-2">
+        <PhotoSlider
+          images={images}
+          prevLabel={dict.common.prevPhoto}
+          nextLabel={dict.common.nextPhoto}
+          className="aspect-[4/3] rounded-xl md:aspect-auto md:min-h-[26rem]"
+        />
+        <div className="flex flex-col overflow-hidden rounded-xl border border-border">
+          <MapEmbed locale={locale} title={dict.nav.centerLocation} className="h-80 w-full flex-1 md:h-auto md:min-h-[22rem]" />
+          {settings && (
+            <div className="flex divide-x divide-white/25 bg-brand">
+              <a href={settings.kakaoMap} target="_blank" rel="noopener noreferrer" className={mapBtn}>
+                {dict.home.kakaoMap}
+              </a>
+              <a href={settings.naverMap} target="_blank" rel="noopener noreferrer" className={mapBtn}>
+                {dict.home.naverMap}
+              </a>
+            </div>
+          )}
+        </div>
+      </div>
+      {tables.map((t, i) => (
+        <div key={i} className="rich-content info-table stack-mobile" dangerouslySetInnerHTML={{ __html: markLabelCells(t) }} />
+      ))}
+    </div>
   );
 }

@@ -97,6 +97,23 @@ html.dark {
   white-space: nowrap;
   width: 1%;
 }
+/* 오시는 길 표(항목·내용·항목·내용 4칸): 휴대폰에서는 '항목 | 내용' 두 칸씩 아래로 쌓음 */
+@media (max-width: 639px) {
+  .info-table.stack-mobile table,
+  .info-table.stack-mobile tbody {
+    display: block;
+    width: 100% !important;
+  }
+  .info-table.stack-mobile tr {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+  }
+  .info-table.stack-mobile td {
+    display: block;
+    width: auto !important;
+    overflow-wrap: anywhere;
+  }
+}
 
 /* 강의내용 표: 화면 폭에 맞추고, 왼쪽 항목 이름(교육장소 등)과 회차·일자는 줄바꿈하지 않음 */
 .curriculum {
